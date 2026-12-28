@@ -1,11 +1,9 @@
 ---
 interface Props {
   title: string;
-  url?: string;
 }
 
-const { title, url } = Astro.props;
-const shareUrl = url ?? Astro.url.toString();
+const { title } = Astro.props;
 ---
 
 <div class="reading-tools" aria-label="Lese-Werkzeuge">
@@ -26,7 +24,6 @@ const shareUrl = url ?? Astro.url.toString();
     class="rt-btn rt-share"
     data-rt="share"
     data-share-title={title}
-    data-share-url={shareUrl}
     title="Link teilen"
     aria-label="Diesen Text teilen"
   >
@@ -172,14 +169,14 @@ const shareUrl = url ?? Astro.url.toString();
   document.querySelectorAll<HTMLButtonElement>('[data-rt="share"]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const title = btn.dataset.shareTitle ?? document.title;
-      const url = btn.dataset.shareUrl ?? location.href;
+      const url = location.origin + location.pathname;
 
       if (navigator.share) {
         try {
           await navigator.share({ title, url });
           return;
-        } catch {
-          // user cancelled — fall through to copy
+        } catch (e) {
+          if (e instanceof DOMException && e.name === 'AbortError') return;
         }
       }
 

@@ -1,8 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "studio"],
-  "compilerOptions": {
-    "types": ["@sanity/astro/module"]
-  }
+  "exclude": ["dist", "studio"]
 }

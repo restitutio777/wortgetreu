@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getAlleTexte, formatDatum, getJahr, themaInfo, formInfo } from '../../lib/sanity';
+import { SITE, brotkrumen, textUrl } from '../../lib/seo';
 
 const texte = await getAlleTexte();
 
@@ -16,7 +17,31 @@ const themaCounts = Object.fromEntries(
 );
 ---
 
-<Base title="Werk" description="Lyrik, Essays, Artikel und Geschichten von Katharina Offenborn — das gesammelte Werk seit 1999." tone="touch">
+<Base
+  title="Werk: Gedichte, Essays, Artikel und Geschichten von Katharina Offenborn"
+  description="Lyrik, Essays, Artikel und Geschichten von Katharina Offenborn — das gesammelte Werk seit 1999."
+  tone="touch"
+  graph={[
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE}/werk#webpage`,
+      url: `${SITE}/werk`,
+      name: 'Werk',
+      isPartOf: { '@id': `${SITE}/#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: texte.length,
+        itemListElement: texte.map((t, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: t.title,
+          url: textUrl(t),
+        })),
+      },
+    },
+    brotkrumen([['Werk', '/werk']]),
+  ]}
+>
   <section class="werk-intro measure">
     <h1 class="werk-title">Werk</h1>
     <p class="werk-lead">

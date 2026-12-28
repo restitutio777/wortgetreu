@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Seite nicht gefunden" noindex>
+  <article class="nicht-gefunden measure">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p>Alle Texte findest du im <a href="/werk">Werk</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .nicht-gefunden {
+    padding-block: var(--space-8) var(--space-9);
+    text-align: center;
+    font-family: var(--font-serif);
+  }
+  .nicht-gefunden h1 {
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    line-height: var(--lh-tight);
+    margin-bottom: var(--space-5);
+  }
+</style>

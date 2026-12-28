@@ -1,6 +1,6 @@
 ---
 import { PortableText } from 'astro-portabletext';
-import type { Werktext } from '../lib/sanity';
+import { KURSIVE_ZEILE, type Werktext } from '../lib/sanity';
 
 interface Props {
   text: Werktext;
@@ -10,6 +10,10 @@ const { text } = Astro.props;
 const form = text.form;
 const isLyrik = form === 'gedicht';
 const intro = text.intro;
+const zeilen = text.gedichtBody?.split('\n').map((zeile) => {
+  const kursiv = zeile.trim().match(KURSIVE_ZEILE);
+  return { text: kursiv ? kursiv[1] : zeile, kursiv: Boolean(kursiv) };
+});
 ---
 
 <div class:list={['text-body', `text-body--${form}`]}>
@@ -21,8 +25,8 @@ const intro = text.intro;
     )
   }
   {
-    isLyrik && text.gedichtBody && (
-      <div class="lyrik-body">{text.gedichtBody}</div>
+    isLyrik && zeilen && (
+      <div class="lyrik-body">{zeilen.map((z, i) => <Fragment>{i > 0 && '\n'}{z.kursiv ? <em>{z.text}</em> : z.text}</Fragment>)}</div>
     )
   }
   {

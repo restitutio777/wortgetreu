@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getAlleTexte, getSettings, formatDatum, formInfo } from '../lib/sanity';
 import type { Werktext } from '../lib/sanity';
+import { personNode } from '../lib/seo';
 
 const settings = await getSettings();
 const alle = await getAlleTexte();
@@ -37,6 +38,7 @@ const intro = settings.eingangIntro ?? 'Wo möchtest du beginnen?';
 <Base
   title="wortgetreu — Werk von Katharina Offenborn"
   description="Lyrik, Essays, Artikel und Geschichten von Katharina Offenborn. Ein Werk seit 1999, gewidmet dem aufmerksamen Wort."
+  graph={[personNode(leistungen)]}
 >
   <section class="hero">
     <div class="hero-inner">

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { PortableText } from 'astro-portabletext';
 import { getBuch } from '../lib/sanity';
+import { SITE, brotkrumen } from '../lib/seo';
 
 const buch = await getBuch();
 const title = buch.title ?? 'Leuchtspuren';
@@ -16,9 +17,25 @@ const lead =
 ---
 
 <Base
-  title={`Buch — ${title}`}
+  title={`${title}: Buch von Katharina Offenborn`}
   description={`${title} — ${untertitel}. Das Buch von Katharina Offenborn, erschienen ${jahr} bei ${verlag}.`}
   tone="spark"
+  graph={[
+    {
+      '@type': 'Book',
+      '@id': `${SITE}/buch#buch`,
+      name: title,
+      alternativeHeadline: untertitel,
+      description: lead,
+      url: `${SITE}/buch`,
+      author: { '@id': `${SITE}/#person` },
+      publisher: { '@type': 'Organization', name: verlag },
+      datePublished: String(jahr),
+      inLanguage: 'de',
+      sameAs: bestellLink,
+    },
+    brotkrumen([['Buch', '/buch']]),
+  ]}
 >
   <article class="buch measure">
     <header class="buch-header">

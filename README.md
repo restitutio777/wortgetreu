@@ -1,8 +1,11 @@
 # wortgetreu.com — Redesign
 
 Editoriales, kontemplatives Redesign der Werk-Website von Katharina Offenborn.
-Phase 1: hardcoded statische Version in Astro mit migrierten Inhalten.
-Phase 2: Anbindung an Sanity-CMS mit Mehrsprachigkeit.
+Die Inhalte liegen in Sanity (Projekt `qm02am13`, Studio: https://wortgetreu-studio.sanity.studio), die Seite wird
+daraus statisch gebaut.
+
+**Vorschau:** https://wortgetreu.vercel.app. Unter www.wortgetreu.com läuft noch die alte TYPO3-Website mit denselben
+Texten. Deshalb trägt die Vorschau `noindex`, bis die Domain umzieht (siehe „Domain umziehen“).
 
 ## Stand
 
@@ -15,8 +18,8 @@ Phase 2: Anbindung an Sanity-CMS mit Mehrsprachigkeit.
 
 ## Stack
 
-- [Astro 5](https://astro.build) — statisches Site-Generation mit Content Collections
-- EB Garamond + Inter Tight via Google Fonts (vor Live-Gang auf selbst gehostet umstellen)
+- [Astro 7](https://astro.build) — statisches Site-Generation mit Content Collections
+- EB Garamond + Inter Tight, lokal ausgeliefert (`@fontsource-variable`, SIL OFL)
 - TypeScript für Schema-Validierung
 - Kein Tailwind, kein React, kein Build-JS außer dem Filter-Script
 - Vanilla CSS mit OKLCH-Farben und Custom Properties
@@ -90,18 +93,21 @@ Siehe [`PRODUCT.md`](./PRODUCT.md). Drei Kernprinzipien:
 2. **Form folgt Form.** Gedicht wird wie Gedicht gesetzt, Artikel wie Artikel.
 3. **Erkennbar literarisch, nicht erkennbar spirituell.** Die Spiritualität liegt in den Texten, nicht im Design.
 
-## Phase 2: Sanity-Anbindung
+## Suchmaschinen und KI-Agenten
 
-Geplante Schritte:
+`src/lib/seo.ts` baut Beschreibung, Vorschaubild und strukturierte Daten (Person, Texte, Buch), `src/layouts/Base.astro`
+setzt sie ein. `sitemap.xml`, `robots.txt` und `llms.txt` entstehen beim Build aus Sanity (`src/pages/*.ts`). Neue Texte
+sind damit automatisch dabei.
 
-1. **Sanity-Studio aufsetzen** mit den selben Feldern wie das Astro-Schema (`title`, `form`, `themen[]`, `datum`, `jahr`, `veroeffentlichtIn`, `veroeffentlichtAm`, `intro`, `body`).
-2. **Mehrsprachigkeit aktivieren** via Sanity's Document Internationalization Plugin — `body` als Object mit Sprachen-Keys (`de`, `en`, `fr`, `gr`).
-3. **Migrations-Script umkehren**: aus den Markdown-Dateien in `src/content/texte/` werden Sanity-Dokumente. Datums-Sortierung, Themen-Tags und veröffentlichten-Felder bleiben erhalten.
-4. **Astro-Inhaltsquelle umstellen**: `glob`-Loader durch Sanity-Client-Loader ersetzen. Schema bleibt identisch, Pages müssen nicht geändert werden.
-5. **`hreflang`-Tags** im Base-Layout aktivieren, Sprachwechsel im Footer einbauen.
-6. **Self-Hosting der Fonts**: EB Garamond + Inter Tight als WOFF2 in `public/fonts/` ablegen, `@font-face` in `tokens.css`, Google Fonts-Link entfernen.
+## Domain umziehen
 
-Geschätzter Aufwand: ein bis zwei Arbeitstage, je nach Sanity-Setup.
+1. Impressum und Datenschutz ausfüllen (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`), dort `noindex` entfernen.
+2. Kontaktadresse prüfen: Die alte Website nennt `info@wortgetreu.com`, die neue `kontakt@wortgetreu.com`.
+3. Prüfen, ob „Publish“ in Sanity einen neuen Build auslöst (Webhook in Sanity → Deploy Hook in Vercel).
+4. `www.wortgetreu.com` im Vercel-Projekt eintragen und DNS umstellen, dabei die MX-Einträge für die Mails behalten.
+
+`noindex` gilt nur für `*.vercel.app` und entfällt auf der eigenen Domain von selbst. Die alten Adressen
+(`/gedichte/…`, `/ueber-mich` …) leiten auf die neuen weiter (`vercel.json`).
 
 ## Beobachtungen aus der Migration
 
@@ -112,9 +118,8 @@ Geschätzter Aufwand: ein bis zwei Arbeitstage, je nach Sanity-Setup.
 
 ## Was noch fehlt vor Live-Gang
 
-- [ ] Selbst gehostete Fonts statt Google Fonts
 - [ ] Rechtssicherer Impressum + Datenschutz-Text
-- [ ] Echte Kontakt-E-Mail im Über-Bereich
+- [ ] Kontaktadresse bestätigen (`info@` oder `kontakt@`)
 - [ ] Strophen-Brüche in den Gedichten manuell (durch die Autorin) setzen
-- [ ] Open-Graph-Bilder pro Texttyp (optional)
-- [ ] sitemap.xml + robots.txt
+- [ ] Bildbeschreibungen im Studio: viele sind noch Dateinamen („Kraehe“, „Bach1“)
+- [ ] „Werk seit 1999“ und „aus 25 Jahren“: Der älteste Text ist von 1982 (*Sehnsucht*)
