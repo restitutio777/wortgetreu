@@ -9,7 +9,7 @@ Texten. Deshalb trägt die Vorschau `noindex`, bis die Domain umzieht (siehe „
 
 ## Stand
 
-- **49 Texte** migriert (40 Gedichte, 3 Essays, 3 Artikel, 2 Geschichten, 1 Über-Seite)
+- **49 Texte** migriert (41 Gedichte, 3 Essays, 3 Artikel, 2 Geschichten), dazu die Über-Seite
 - **6 thematische Cluster** zugewiesen: Schwelle & Wandlung, Licht & Stille, Natur & Erde, Liebe & Verbundenheit, Geist & Freiheit, Alltag & Bewusstsein
 - **Vier Top-Level-Seiten**: Schwelle (Home), Werk, Buch, Über
 - **Beidseitiger Filter** im Werk: Form + Thema, client-seitig ohne Page-Reload
@@ -71,7 +71,10 @@ src/
 ├── styles/
 │   ├── tokens.css          # OKLCH-Farben, Typo-Scale, Spacing
 │   └── base.css            # Reset + Globals
-└── lib/content.ts          # Sort-/Filter-Helfer
+└── lib/
+    ├── sanity.ts           # Texte aus Sanity laden und aufbereiten
+    ├── seo.ts              # Beschreibung, Vorschaubild, strukturierte Daten
+    └── content.ts          # Sort-/Filter-Helfer
 ```
 
 ## Design-System
