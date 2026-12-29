@@ -1,8 +1,17 @@
-import { sanityClient } from 'sanity:client';
-import imageUrlBuilder from '@sanity/image-url';
-import type { Image as SanityImage } from '@sanity/types';
+import { createClient } from '@sanity/client';
+import { createImageUrlBuilder, type SanityImageSource } from '@sanity/image-url';
 
-const builder = imageUrlBuilder(sanityClient);
+const sanityClient = createClient({
+  projectId: 'qm02am13',
+  dataset: 'production',
+  apiVersion: '2025-02-01',
+  // Ohne CDN: der Build startet direkt nach „Publish“ und braucht den neuesten Stand.
+  useCdn: false,
+});
+
+type SanityImage = Extract<SanityImageSource, object> & { asset?: any };
+
+const builder = createImageUrlBuilder(sanityClient);
 
 export function urlFor(source: SanityImage) {
   return builder.image(source);
@@ -47,10 +56,10 @@ const WERKTEXT_PROJECTION = /* groq */ `{
 
 export async function getAlleTexte(): Promise<Werktext[]> {
   const query = /* groq */ `
-    *[_type == "werktext"] | order(sortKey desc) ${WERKTEXT_PROJECTION}
+    *[_type == "werktext"] | order(coalesce(sortKey, "0") desc, title asc) ${WERKTEXT_PROJECTION}
   `;
   const texte = await sanityClient.fetch<Werktext[]>(query);
-  return texte.map(addErstzeile);
+  return texte.map(aufbereiten);
 }
 
 export async function getTextBySlug(slug: string): Promise<Werktext | null> {
@@ -58,20 +67,33 @@ export async function getTextBySlug(slug: string): Promise<Werktext | null> {
     *[_type == "werktext" && slug.current == $slug][0] ${WERKTEXT_PROJECTION}
   `;
   const t = await sanityClient.fetch<Werktext | null>(query, { slug });
-  return t ? addErstzeile(t) : null;
+  return t ? aufbereiten(t) : null;
 }
 
-function addErstzeile(t: Werktext): Werktext {
+/** Ganze Zeilen in _Unterstrichen_ sind kursiv gemeint (aus der Markdown-Migration). */
+export const KURSIVE_ZEILE = /^_(.+)_$/;
+
+function aufbereiten(t: Werktext): Werktext {
+  let { gedichtBody, prosaBody, bild } = t;
   let erstzeile = '';
-  if (t.gedichtBody) {
-    erstzeile = t.gedichtBody.split('\n').find((l) => l.trim())?.trim() ?? '';
-  } else if (t.prosaBody?.length) {
-    const firstBlock = t.prosaBody.find((b) => b._type === 'block');
+  if (gedichtBody) {
+    // Der Titel steht schon als Überschrift über dem Gedicht.
+    const [erste, ...rest] = gedichtBody.trimStart().split('\n');
+    if (erste.replace(/\*/g, '').trim().toLowerCase() === t.title.toLowerCase() && erste.includes('*')) {
+      gedichtBody = rest.join('\n').trimStart();
+    }
+    erstzeile = (gedichtBody.split('\n').find((l) => l.trim())?.trim() ?? '').replace(KURSIVE_ZEILE, '$1');
+  } else if (prosaBody?.length) {
+    const text = (b: any) => (b.children ?? []).map((c: any) => c.text ?? '').join('').trim();
+    if (text(prosaBody[0]).toLowerCase() === t.title.toLowerCase()) prosaBody = prosaBody.slice(1);
+    const firstBlock = prosaBody.find((b) => b._type === 'block');
     if (firstBlock?.children?.[0]?.text) {
       erstzeile = firstBlock.children[0].text;
     }
   }
-  return { ...t, erstzeile: erstzeile.slice(0, 120) };
+  // Dateinamen wie „20250310 144539“ sind keine Bildbeschreibung.
+  if (bild && (!bild.alt || /\d/.test(bild.alt))) bild = { ...bild, alt: `Bild zu „${t.title}“` };
+  return { ...t, gedichtBody, prosaBody, bild, erstzeile: erstzeile.slice(0, 120) };
 }
 
 /* ── Sortierung / Filter ─────────────────────────────────────────────── */

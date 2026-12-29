@@ -121,8 +121,8 @@
   --focus: oklch(58% 0.12 25);
 
   /* Typography */
-  --font-serif: 'EB Garamond', 'Adobe Garamond Pro', 'Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+  --font-serif: 'EB Garamond Variable', 'EB Garamond', 'Adobe Garamond Pro', 'Garamond', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
 
   /* Type scale (mobile defaults — overridden in media query) */
   --text-xs: 0.8125rem;     /* 13 */

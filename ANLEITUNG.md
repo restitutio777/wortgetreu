@@ -7,7 +7,7 @@ Eine kurze Einweisung, wie du deine Texte auf wortgetreu.com pflegst.
 1. Du hast eine E-Mail von Sanity bekommen, mit einer Einladung zum Projekt "wortgetreu".
 2. Klick auf den Link in der E-Mail.
 3. Du landest auf https://wortgetreu-studio.sanity.studio
-4. Logge dich mit deinem Google-Konto ein (katharina.offenborn@googlemail.com).
+4. Logge dich mit deinem Google-Konto ein (die Adresse, an die die Einladung ging).
 
 Speichere die Adresse **wortgetreu-studio.sanity.studio** als Lesezeichen — von dort aus kommst du immer zur Bearbeitung.
 

@@ -1,20 +1,44 @@
 ---
+import '@fontsource-variable/eb-garamond/wght.css';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '@fontsource-variable/inter-tight/wght.css';
 import '../styles/base.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { BESCHREIBUNG, SITE, personNode, websiteNode } from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
   bodyClass?: string;
   tone?: 'touch' | 'grow' | 'spark' | 'violet';
+  /** Vorschaubild 1200 × 630, sonst das allgemeine */
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  /** Weitere Knoten für die strukturierten Daten */
+  graph?: object[];
 }
 
-const { title, description, bodyClass, tone } = Astro.props;
+const {
+  title,
+  description,
+  bodyClass,
+  tone,
+  image = `${SITE}/og.jpg`,
+  type = 'website',
+  noindex = false,
+  graph = [],
+} = Astro.props;
 const fullTitle = title.includes('wortgetreu') ? title : `${title} — wortgetreu`;
-const desc =
-  description ??
-  'Lyrik, Essays, Artikel und Geschichten von Katharina Offenborn. Das Werk seit 1999.';
+const desc = description ?? BESCHREIBUNG;
+const canonical = SITE + (Astro.url.pathname.replace(/\/$/, '') || '/');
+
+const eigenePerson = graph.some((n) => '@type' in n && n['@type'] === 'Person');
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [websiteNode, ...(eigenePerson ? [] : [personNode()]), ...graph],
+}).replace(/</g, '\u003c');
 ---
 
 <!doctype html>
@@ -24,22 +48,33 @@ const desc =
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#f5f0e6" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter+Tight:wght@400;500;600&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter+Tight:wght@400;500;600&display=swap"
-    />
     <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta name="robots" content="max-image-preview:large, max-snippet:-1" />
+          <link rel="canonical" href={canonical} />
+          <meta property="og:type" content={type} />
+          <meta property="og:locale" content="de_DE" />
+          <meta property="og:site_name" content="wortgetreu" />
+          <meta property="og:title" content={fullTitle} />
+          <meta property="og:description" content={desc} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:image" content={image} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <script is:inline type="application/ld+json" set:html={jsonLd} />
+        </>
+      )
+    }
     <slot name="head" />
   </head>
   <body class={bodyClass}>
-    <a href="#main" class="sr-only">Zum Inhalt springen</a>
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
     <SiteHeader />
     <main id="main" data-tone={tone}>
       <slot />

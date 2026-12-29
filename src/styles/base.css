@@ -100,6 +100,20 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Utilities — sehr sparsam */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

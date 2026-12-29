@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { PortableText } from 'astro-portabletext';
-import { getUeber } from '../lib/sanity';
+import { getSettings, getUeber } from '../lib/sanity';
+import { SITE, brotkrumen, personNode } from '../lib/seo';
 
-const ueber = await getUeber();
+const [ueber, settings] = await Promise.all([getUeber(), getSettings()]);
 const name = ueber.name ?? 'Katharina Offenborn';
 const [vorname, ...rest] = name.split(' ');
 const nachname = rest.join(' ');
@@ -13,9 +14,20 @@ const kontakt = ueber.kontaktEmail ?? 'kontakt@wortgetreu.com';
 ---
 
 <Base
-  title={`Über ${name}`}
+  title={`${name}: Schriftstellerin, Lektorin, Übersetzerin`}
   description="Wien 1959. Schriftstellerin, Lektorin und Übersetzerin. Lebt als Reisende in mehreren Ländern."
   tone="grow"
+  graph={[
+    personNode(settings.leistungen),
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE}/ueber#webpage`,
+      url: `${SITE}/ueber`,
+      mainEntity: { '@id': `${SITE}/#person` },
+      isPartOf: { '@id': `${SITE}/#website` },
+    },
+    brotkrumen([['Über', '/ueber']]),
+  ]}
 >
   <article class="ueber measure">
     <header class="ueber-header">

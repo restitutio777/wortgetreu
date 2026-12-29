@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/willkommen", "destination": "/", "permanent": true },
+    { "source": "/ueber-mich", "destination": "/ueber", "permanent": true },
+    { "source": "/gedichte", "destination": "/werk?form=gedicht", "permanent": true },
+    { "source": "/essays", "destination": "/werk?form=essay", "permanent": true },
+    { "source": "/artikel", "destination": "/werk?form=artikel", "permanent": true },
+    { "source": "/geschichten", "destination": "/werk?form=geschichte", "permanent": true },
+    { "source": "/gedichte/blumen", "destination": "/werk/erinnerung-an-schoenheit", "permanent": true },
+    { "source": "/gedichte/fenster", "destination": "/werk/traenen", "permanent": true },
+    { "source": "/gedichte/freiheitsgedanken", "destination": "/werk/freiheit", "permanent": true },
+    { "source": "/gedichte/ruf-der-versoehnlichkeit", "destination": "/werk/versoehnlichkeit", "permanent": true },
+    { "source": "/gedichte/:slug", "destination": "/werk/:slug", "permanent": true },
+    { "source": "/essays/:slug", "destination": "/werk/:slug", "permanent": true },
+    { "source": "/artikel/:slug", "destination": "/werk/:slug", "permanent": true },
+    { "source": "/geschichten/:slug", "destination": "/werk/:slug", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        { "type": "host", "value": ".*\\.vercel\\.app" }
+      ],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ]
+}

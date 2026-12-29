@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Datenschutz" description="Datenschutzerklärung der Webseite wortgetreu.com">
+<Base title="Datenschutz" description="Datenschutzerklärung der Webseite wortgetreu.com" noindex>
   <article class="legal measure">
     <header>
       <p class="legal-eyebrow sans">Rechtliches</p>
@@ -16,9 +16,14 @@ import Base from '../layouts/Base.astro';
 
       <h2>Webfonts</h2>
       <p>
-        Zur Schrift­darstellung werden EB Garamond und Inter Tight derzeit über Google Fonts geladen.
-        Beim ersten Besuch werden die Schriftdateien einmal nachgeladen. Vor dem Live-Gang wird auf
-        selbstgehostete Schriften umgestellt, sodass keine externe Verbindung mehr notwendig ist.
+        Die Schriften EB Garamond und Inter Tight liegen auf dem Server dieser Webseite.
+        Beim Laden der Seite entsteht dafür keine Verbindung zu Dritten.
+      </p>
+
+      <h2>Bilder</h2>
+      <p>
+        Die Bilder zu den Gedichten werden von Sanity geladen, dem Redaktionssystem dieser Webseite
+        (cdn.sanity.io). Dabei wird die IP-Adresse an Sanity übertragen.
       </p>
 
       <h2>Server-Logs</h2>

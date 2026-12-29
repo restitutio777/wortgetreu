@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import TextHeader from '../../components/TextHeader.astro';
 import TextBody from '../../components/TextBody.astro';
 import ReadingTools from '../../components/ReadingTools.astro';
-import { getAlleTexte, urlFor } from '../../lib/sanity';
+import { formInfo, getAlleTexte, urlFor } from '../../lib/sanity';
+import { AUTORIN, beschreibung, textNodes, vorschaubild } from '../../lib/seo';
 import type { Werktext } from '../../lib/sanity';
 
 export async function getStaticPaths() {
@@ -25,7 +26,6 @@ interface Props {
 }
 
 const { entry, prev, next } = Astro.props as Props;
-const desc = entry.erstzeile ?? `${entry.title} — ${entry.form}`;
 const measureClass = entry.form === 'gedicht' ? 'measure measure-poem' : 'measure';
 const bildUrl =
   entry.form === 'gedicht' && entry.bild?.asset
@@ -34,7 +34,13 @@ const bildUrl =
 const bildAlt = entry.bild?.alt ?? entry.title;
 ---
 
-<Base title={entry.title} description={desc}>
+<Base
+  title={`${entry.title} (${formInfo[entry.form].label} von ${AUTORIN})`}
+  description={beschreibung(entry)}
+  image={vorschaubild(entry)}
+  type="article"
+  graph={textNodes(entry)}
+>
   <article class={measureClass}>
     <ReadingTools title={entry.title} />
     <TextHeader text={entry} />
